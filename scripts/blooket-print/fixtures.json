@@ -1,0 +1,78 @@
+{
+  "note": "Built in a test Blooket account (free, not Plus) on 2026-12-02 from spec.ts: each set's questions imported from the spreadsheet build.ts writes, then edited by hand in the set editor (typing questions, Contains answers, Shuffle, pictures and equations). 'deviations' lists differences found afterwards in the printouts.",
+  "sets": [
+    {
+      "key": "mc-basic",
+      "id": "6b0f6d3155773685fe3d93b5"
+    },
+    {
+      "key": "multi-answer",
+      "id": "6b0f6d600e267b25e834c0f4"
+    },
+    {
+      "key": "true-false",
+      "id": "6b0f6db455773685fe3d93c4"
+    },
+    {
+      "key": "typing",
+      "id": "6b0f6dbcf7c95ebe48f2ac93"
+    },
+    {
+      "key": "teacher-mix",
+      "id": "6b0f6ddd82af2bfe725a7b97",
+      "deviations": [
+        "Question 5's Shuffle switch is off in the editor, but the print page's Shuffle answers shuffles its answers anyway; with Shuffle answers off they print in the set's order, as every question's do."
+      ]
+    },
+    {
+      "key": "tricky-text",
+      "id": "6b0f6e31f7c95ebe48f2acaa",
+      "deviations": [
+        "Question 15's answer “Antidisestablishmentarianismwithoutanyspaces” is cut at the column's edge: the PDF holds only “Antidisestablishmentarianismwithoutanyspa”.",
+        "Question 13 was imported with stand-in text (the spreadsheet importer refuses HTML-like text) and typed in the editor; Blooket keeps it as typed.",
+        "PDF.js reads the Arabic answers of question 4 as presentation forms in visual order (e.g. “بﺎﺘﻛ” for “كتاب”)."
+      ]
+    },
+    {
+      "key": "huge-stem",
+      "id": "6b0f6e5205516393443b6019",
+      "deviations": [
+        "Blooket's print style sets a question's text 800px wide, wider than the page's printable width, so each line of a long question loses its last words at the right edge (on every paper but `scaled`). The answers, in two 325px columns, wrap and print whole."
+      ]
+    },
+    {
+      "key": "answer-counts",
+      "id": "6b0f6e741da003fc703d5fb8",
+      "deviations": [
+        "Question 4's empty answer 2 is not printed: the printout shows a) First and b) Third."
+      ]
+    },
+    {
+      "key": "long-set",
+      "id": "6b0f6ee682af2bfe725a7bbc"
+    },
+    {
+      "key": "media",
+      "id": "6b0f6ef782af2bfe725a7bbd",
+      "deviations": [
+        "Equations print as typeset text (KaTeX), so their characters are in the PDF's text, laid out as math."
+      ]
+    },
+    {
+      "key": "print-header",
+      "id": "6b0f6f18d076855eb6d8634c",
+      "deviations": [
+        "The description typed on the print page can't hold a line break (Enter adds none), so it is one line.",
+        "The edited title wraps onto a second line in the printout."
+      ]
+    },
+    {
+      "key": "one-question",
+      "id": "6b0f6f210e267b25e834c132"
+    },
+    {
+      "key": "empty",
+      "id": "6b0f6f290e267b25e834c133"
+    }
+  ]
+}

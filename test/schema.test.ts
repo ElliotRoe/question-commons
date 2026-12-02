@@ -20,7 +20,8 @@ function sampleFiles(): string[] {
     for (const name of readdirSync(at)) {
       const path = join(at, name)
       if (statSync(path).isDirectory()) {
-        if (name !== 'canvas-export') walk(path)
+        // Blooket worksheets have fixtures but no reader yet.
+        if (name !== 'canvas-export' && name !== 'blooket-print') walk(path)
       } else if (!/README|\.png$/i.test(name)) files.push(relative(root, path))
     }
   }
