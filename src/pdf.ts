@@ -24,7 +24,10 @@ export type PdfRun = {
   glyphs: { text: string; x: number; width: number }[]
 }
 
-export type PdfPage = { width: number; height: number; runs: PdfRun[] }
+/** Where a picture is drawn, in points from the page's top left. */
+export type PdfImage = { x: number; y: number; width: number; height: number }
+
+export type PdfPage = { width: number; height: number; runs: PdfRun[]; images: PdfImage[] }
 
 export const isPdf = (bytes: Uint8Array) =>
   bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46 && bytes[4] === 0x2d
@@ -79,14 +82,18 @@ async function readPages(bytes: Uint8Array): Promise<PdfPage[]> {
           return 0.001
         }
       }
-      const runs = drawnRuns(operators.fnArray, operators.argsArray, OPS, fontMatrix)
+      const { runs, images } = drawnRuns(operators.fnArray, operators.argsArray, OPS, fontMatrix)
       // From PDF space (origin bottom left) to the page's top left.
       for (const run of runs) {
         run.x -= left
         run.y = top - run.y
         for (const glyph of run.glyphs) glyph.x -= left
       }
-      pages.push({ width: right - left, height: top - bottom, runs })
+      for (const image of images) {
+        image.x -= left
+        image.y = top - image.y - image.height
+      }
+      pages.push({ width: right - left, height: top - bottom, runs, images })
       page.cleanup()
     }
   } finally {
@@ -95,14 +102,17 @@ async function readPages(bytes: Uint8Array): Promise<PdfPage[]> {
   return pages
 }
 
-/** Follows a page's drawing operators, keeping where each glyph lands. */
+/** Follows a page's drawing operators, keeping where each glyph lands and
+ *  where each picture is drawn. */
 function drawnRuns(
   fns: number[],
   args: unknown[][],
   OPS: Record<string, number>,
   fontMatrix: (name: string) => number,
-): PdfRun[] {
+): { runs: PdfRun[]; images: PdfImage[] } {
   const runs: PdfRun[] = []
+  const images: PdfImage[] = []
+  const IMAGE_OPS = new Set([OPS.paintImageXObject, OPS.paintInlineImageXObject, OPS.paintImageMaskXObject, OPS.paintImageXObjectRepeat])
   const stack: { ctm: Matrix; state: TextState }[] = []
   type TextState = { font: string; size: number; scale: number; charSpacing: number; wordSpacing: number; hScale: number; leading: number; rise: number }
   let ctm = IDENTITY
@@ -154,7 +164,14 @@ function drawnRuns(
   for (let index = 0; index < fns.length; index += 1) {
     const fn = fns[index]
     const arg = args[index] ?? []
-    if (fn === OPS.save) stack.push({ ctm, state: { ...state } })
+    if (IMAGE_OPS.has(fn!)) {
+      // A picture fills the unit square of the current transformation.
+      const xs = [ctm[4], ctm[4] + ctm[0], ctm[4] + ctm[2], ctm[4] + ctm[0] + ctm[2]]
+      const ys = [ctm[5], ctm[5] + ctm[1], ctm[5] + ctm[3], ctm[5] + ctm[1] + ctm[3]]
+      const x = Math.min(...xs)
+      const y = Math.min(...ys)
+      images.push({ x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y })
+    } else if (fn === OPS.save) stack.push({ ctm, state: { ...state } })
     else if (fn === OPS.restore) ({ ctm, state } = stack.pop() ?? { ctm, state })
     else if (fn === OPS.transform) ctm = times(arg as Matrix, ctm)
     else if (fn === OPS.paintFormXObjectBegin) {
@@ -185,7 +202,7 @@ function drawnRuns(
     }
   }
   for (const run of runs) run.text = readingOrder(run.glyphs.map((glyph) => glyph.text))
-  return runs
+  return { runs, images }
 }
 
 const RTL = /[֐-ࣿיִ-﷿ﹰ-﻿]/

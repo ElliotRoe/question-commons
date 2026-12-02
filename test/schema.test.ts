@@ -11,7 +11,7 @@ import { fixture, readAt } from './helpers'
 const root = fileURLToPath(new URL('./fixtures/', import.meta.url))
 
 /** Samples that hold no questions, so have no bank to check. */
-const EMPTY = ['google-forms/empty.headers.pdf', 'google-forms/empty.pdf']
+const EMPTY = ['google-forms/empty.headers.pdf', 'google-forms/empty.pdf', 'blooket-print/empty.key.pdf', 'blooket-print/empty.worksheet.pdf']
 
 /** Every sample file that is itself a Question File (not a README, not a folder's part). */
 function sampleFiles(): string[] {
@@ -20,8 +20,7 @@ function sampleFiles(): string[] {
     for (const name of readdirSync(at)) {
       const path = join(at, name)
       if (statSync(path).isDirectory()) {
-        // Blooket worksheets have fixtures but no reader yet.
-        if (name !== 'canvas-export' && name !== 'blooket-print') walk(path)
+        if (name !== 'canvas-export') walk(path)
       } else if (!/README|\.png$/i.test(name)) files.push(relative(root, path))
     }
   }

@@ -13,6 +13,7 @@ export type FormatId =
   | 'bb-package'
   | 'qti-package'
   | 'google-forms-print'
+  | 'blooket-print'
   | 'bb-xml'
   | 'qti-xml'
   | 'moodle-xml'

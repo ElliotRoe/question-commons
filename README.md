@@ -91,6 +91,7 @@ any two-column file looks like, is read only when an app asks for it.
 | Package | Blackboard pool or test export | Blackboard | `.zip` |
 | Package | QTI package (Canvas, Brightspace, Blackboard and others) | IMS QTI | `.zip` `.imscc` |
 | PDF | Google Forms printout | Google Forms | `.pdf` |
+| PDF | Blooket worksheet or answer key | Blooket | `.pdf` |
 
 <!-- /formats -->
 

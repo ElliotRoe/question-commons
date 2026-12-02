@@ -5,6 +5,7 @@ import { bbGenerator } from './bb-generator'
 import { bbPackage, bbXml } from './bb-package'
 import { bbTsv } from './bb-tsv'
 import { blooket } from './blooket'
+import { blooketPrint } from './blooket-print'
 import { classGauntlet } from './class-gauntlet'
 import { d2lCsv } from './d2l-csv'
 import { anki, quizlet } from './flashcards'
@@ -18,7 +19,7 @@ import { respondusCsv } from './respondus-csv'
 import { text2qti } from './text2qti'
 
 const readers = [
-  aiken, anki, bbGenerator, bbPackage, bbTsv, bbXml, blooket, classGauntlet, d2lCsv, gift, googleFormsPrint, kahoot, moodleXml,
+  aiken, anki, bbGenerator, bbPackage, bbTsv, bbXml, blooket, blooketPrint, classGauntlet, d2lCsv, gift, googleFormsPrint, kahoot, moodleXml,
   qtiPackage, qtiXml, quizlet, respondus, respondusCsv, text2qti,
 ]
 

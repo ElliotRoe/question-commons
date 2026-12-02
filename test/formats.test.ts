@@ -8,6 +8,7 @@ test('every Format names its originator and the one Shape it reads', () => {
     ['bb-package', 'Blackboard', 'package'],
     ['qti-package', 'IMS QTI', 'package'],
     ['google-forms-print', 'Google Forms', 'pdf'],
+    ['blooket-print', 'Blooket', 'pdf'],
     ['bb-xml', 'Blackboard', 'xml'],
     ['qti-xml', 'IMS QTI', 'xml'],
     ['moodle-xml', 'Moodle', 'xml'],
